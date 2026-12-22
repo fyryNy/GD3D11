@@ -919,6 +919,7 @@ void WorldConverter::ExtractSkeletalMeshFromVob( zCModel* model, SkeletalMeshVis
             mi->UpdateMemoryUsage();
             bmi->UpdateMemoryUsage();
 
+            Engine::GAPI->TrackSkeletalMaterial( mat );
             skeletalMeshInfo->SkeletalMeshes[mat].emplace_back( mi );
             skeletalMeshInfo->Meshes[mat].emplace_back( bmi );
         }
@@ -1172,6 +1173,12 @@ void WorldConverter::ExtractNodeVisual( int index, zCModelNodeInst* node, std::m
             MeshVisualInfo* mi = new MeshVisualInfo;
             ExtractProgMeshProtoFromModel( static_cast<zCModel*>(node->NodeVisual), mi );
             attachments[index].emplace_back( mi );
+        }
+
+        for ( const auto* attachment : attachments[index] ) {
+            for ( const auto& mesh : attachment->Meshes ) {
+                Engine::GAPI->TrackSkeletalMaterial( mesh.first );
+            }
         }
     }
 }

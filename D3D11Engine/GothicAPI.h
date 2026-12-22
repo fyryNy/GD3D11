@@ -244,6 +244,8 @@ public:
     /** Called on a SetVisual-Call of a vob */
     void OnSetVisual( zCVob* vob );
 
+    void TrackSkeletalMaterial( zCMaterial* mat ) { SkeletalMaterials.insert( mat ); }
+
     /** Called when a material got removed */
     void OnMaterialDeleted( zCMaterial* mat );
 
@@ -843,6 +845,9 @@ private:
     /** Map for skeletal mesh visuals */
     std::unordered_map<std::string, SkeletalMeshVisualInfo*> SkeletalMeshVisuals;
     std::unordered_map<oCNPC*, SkeletalMeshVisualInfo*> SkeletalMeshNpcs;
+
+    // Keep entries until material deletion or world reset. Several models can share a material.
+    std::unordered_set<zCMaterial*> SkeletalMaterials;
 
     /** Set of all vobs we registered by now */
     std::unordered_set<zCVob*> RegisteredVobs;
