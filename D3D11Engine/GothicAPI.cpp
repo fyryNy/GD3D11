@@ -641,6 +641,7 @@ void GothicAPI::ResetVobs() {
     }
     SkeletalMeshVisuals.clear();
     SkeletalMeshNpcs.clear();
+    SkeletalMaterials.clear();
 
     // Delete static mesh vobs
     for ( auto const& it : VobMap ) {
@@ -1431,7 +1432,8 @@ do { \
 } while (0)
 
     LoadedMaterials.erase( mat );
-    if ( !mat )
+    // Inventory cameras create a temporary material for each preview.
+    if ( !mat || SkeletalMaterials.erase( mat ) == 0 )
         return;
     for ( auto&& it : SkeletalMeshVisuals ) {
         UnloadMaterial( it.second->Meshes, mat );
